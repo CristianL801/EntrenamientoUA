@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "304195783376",
+    "project_id": "entrenamientoua",
+    "storage_bucket": "entrenamientoua.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:304195783376:android:c58669042bdf346531ecd5",
+        "android_client_info": {
+          "package_name": "com.example.entrenamiento_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAJZIt-w6WhVqIUEF3ZLa4_iG06b6Izy1A"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
