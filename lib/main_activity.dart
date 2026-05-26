@@ -49,9 +49,9 @@ class _MainActivityState extends State<MainActivity> {
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: const [
-            Text('ENTRENAMIENTO UA',
+            Text('ENTRENAMIENTO PERSONALIZADO',
                 style: TextStyle(color: kTexto, fontSize: 16, fontWeight: FontWeight.w700, letterSpacing: 1.5)),
-            Text('Universidad Atlética',
+            Text('Universidad autonoma',
                 style: TextStyle(color: kOpaco, fontSize: 11)),
           ],
         ),
@@ -90,8 +90,7 @@ class _MainActivityState extends State<MainActivity> {
             indicatorColor: Colors.transparent,
             destinations: const [
               NavigationDestination(icon: Icon(Icons.add_circle_outline_rounded), selectedIcon: Icon(Icons.add_circle_rounded), label: 'Registrar'),
-              NavigationDestination(icon: Icon(Icons.history_rounded), selectedIcon: Icon(Icons.history_rounded), label: 'Historial'),
-              NavigationDestination(icon: Icon(Icons.flag_outlined), selectedIcon: Icon(Icons.flag_rounded), label: 'Metas'),
+              NavigationDestination(icon: Icon(Icons.history_rounded), selectedIcon: Icon(Icons.history_rounded), label: 'Historial'),              
             ],
           ),
         ],
@@ -162,7 +161,7 @@ class _PantallaInicio extends StatelessWidget {
               const SizedBox(height: 14),
               _TarjetaDeporte(
                 titulo: 'Gimnasio',
-                subtitulo: 'Fuerza · Hipertrofia · Cardio',
+                subtitulo: 'Fuerza · Hipertrofia ',
                 icono: Icons.fitness_center_rounded,
                 color: kAzul,
                 onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const FormScreen(esGym: true))),
