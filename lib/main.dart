@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:provider/provider.dart'; 
 import 'firebase_options.dart';
 import 'auth_screen.dart'; 
-import 'main_activity.dart'; 
+import 'routine_provider.dart';
+
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -10,7 +12,14 @@ void main() async {
     options: DefaultFirebaseOptions.currentPlatform,
   );
   
-  runApp(const EntrenamientoApp());
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => RoutineProvider()),
+      ],
+      child: const EntrenamientoApp(),
+    ),
+  );
 }
 
 class EntrenamientoApp extends StatelessWidget {

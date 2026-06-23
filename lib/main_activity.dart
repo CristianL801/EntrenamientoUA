@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart'; 
+import 'package:provider/provider.dart';
+import 'routine_provider.dart';
+import 'routine_screen.dart';
 import 'auth_screen.dart';
 import 'form_screen.dart';
 import 'history_screen.dart';
@@ -51,7 +54,7 @@ class _MainActivityState extends State<MainActivity> {
           children: const [
             Text('ENTRENAMIENTO PERSONALIZADO',
                 style: TextStyle(color: kTexto, fontSize: 16, fontWeight: FontWeight.w700, letterSpacing: 1.5)),
-            Text('Universidad autonoma',
+            Text('Universidad autónoma',
                 style: TextStyle(color: kOpaco, fontSize: 11)),
           ],
         ),
@@ -117,7 +120,6 @@ class _PantallaInicio extends StatelessWidget {
     final user = FirebaseAuth.instance.currentUser;
     final String uid = user?.uid ?? "invitado";
 
-   
     return StreamBuilder<QuerySnapshot>(
       stream: FirebaseFirestore.instance
           .collection('entrenamientos')
@@ -140,7 +142,7 @@ class _PantallaInicio extends StatelessWidget {
               final minutos = double.tryParse(partes[0]) ?? 0.0;
               totalHoras += minutos / 60.0;
             } else {
-              totalHoras += 1.5; // Promedio estándar por sesión de Gym
+              totalHoras += 1.5; 
             }
           }
         }
@@ -155,8 +157,22 @@ class _PantallaInicio extends StatelessWidget {
               Text('$_nombre.', style: const TextStyle(color: kNaranja, fontSize: 26, fontWeight: FontWeight.w700)),
               const SizedBox(height: 4),
               const Text('¿Qué entrenaste hoy?', style: TextStyle(color: Color(0xFF888888), fontSize: 15)),
-              const SizedBox(height: 32),
+              const SizedBox(height: 24),
  
+              // --- SECCIÓN INTERACTIVA: ¿QUÉ TOCA ENTRENAR HOY? ---
+              const Text('¿QUÉ TOCA ENTRENAR HOY?', style: TextStyle(color: kOpaco, fontSize: 11, letterSpacing: 1.5)),
+              const SizedBox(height: 14),
+              Row(
+                children: [
+                  Expanded(child: _BotonRutina(titulo: 'Pecho', id: 'pecho', color: kAzul)),
+                  const SizedBox(width: 10),
+                  Expanded(child: _BotonRutina(titulo: 'Espalda', id: 'espalda', color: kNaranja)),
+                  const SizedBox(width: 10),
+                  Expanded(child: _BotonRutina(titulo: 'Piernas', id: 'piernas', color: Colors.purpleAccent)),
+                ],
+              ),
+              const SizedBox(height: 32),
+
               const Text('REGISTRAR SESIÓN', style: TextStyle(color: kOpaco, fontSize: 11, letterSpacing: 1.5)),
               const SizedBox(height: 14),
               _TarjetaDeporte(
@@ -187,7 +203,6 @@ class _PantallaInicio extends StatelessWidget {
               ),
               const SizedBox(height: 12),
  
-              
               Container(
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(color: kSuperfic, borderRadius: BorderRadius.circular(16), border: Border.all(color: kBorde, width: 0.5)),
@@ -208,7 +223,6 @@ class _PantallaInicio extends StatelessWidget {
                       ),
                     ),
                     Row(
-                      
                       children: List.generate(7, (index) {
                         bool entreno = index < totalSesiones;
                         return Padding(
@@ -309,6 +323,34 @@ class _StatCard extends StatelessWidget {
             TextSpan(text: ' $unidad', style: const TextStyle(color: kOpaco, fontSize: 12)),
           ])),
         ],
+      ),
+    );
+  }
+}
+
+class _BotonRutina extends StatelessWidget {
+  final String titulo, id;
+  final Color color;
+
+  const _BotonRutina({required this.titulo, required this.id, required this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: () {
+        Provider.of<RoutineProvider>(context, listen: false).loadRoutine(id);
+        Navigator.push(context, MaterialPageRoute(builder: (_) => const RoutineScreen()));
+      },
+      borderRadius: BorderRadius.circular(12),
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 14),
+        decoration: BoxDecoration(
+          color: color.withOpacity(0.1),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: color.withOpacity(0.5), width: 1),
+        ),
+        alignment: Alignment.center,
+        child: Text(titulo, style: TextStyle(color: color, fontWeight: FontWeight.bold, fontSize: 13)),
       ),
     );
   }
